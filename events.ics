@@ -6,61 +6,8 @@ METHOD:PUBLISH
 X-WR-CALNAME:طقس وفلك سراة عبيدة
 X-WR-TIMEZONE:Asia/Riyadh
 BEGIN:VEVENT
-UID:venusspica-2026-11-13@zij-sarat-abidah
-DTSTAMP:20261204T112917Z
-DTSTART:20261113T024900Z
-SUMMARY:تقارب فجري | الزهرة والسماك الأعزل
-DESCRIPTION:عند الشفق المدني 05:49 بتوقيت سراة ع
- بيدة. سترى من أي مكان وغير محجوبة، والزه
- رة فوق النجم ولا تفارقه أكثر من درجتين م
- ن ٥ إلى ٢١ نوفمبر. الفصل طوبوغرافي من سرا
- ة عبيدة عند الشفق المدني، والشمس على عمق
-  ست درجات. طقس وفلك سراة عبيدة https://ibraahimm.g
- ithub.io/zij-sarat-abidah
-LOCATION:سراة عبيدة، عسير
-END:VEVENT
-BEGIN:VEVENT
-UID:marsjupiter-2026-11-16@zij-sarat-abidah
-DTSTAMP:20261204T112917Z
-DTSTART:20261116T025100Z
-SUMMARY:اقتران كوكبي | المريخ والمشتري
-DESCRIPTION:عند الشفق المدني 05:51 بتوقيت سراة ع
- بيدة. سترى من أي مكان وغير محجوبة، فالمش
- هد قرب سمت الرأس عند الشفق المدني. الفصل 
- طوبوغرافي عند الشفق المدني، وأدنى فصله 
- يقع قبيل الفجر لا نهاراً. طقس وفلك سراة ع
- بيدة https://ibraahimm.github.io/zij-sarat-abidah
-LOCATION:سراة عبيدة، عسير
-END:VEVENT
-BEGIN:VEVENT
-UID:leonids-2026-11-18@zij-sarat-abidah
-DTSTAMP:20261204T112917Z
-DTSTART:20261118T000000Z
-SUMMARY:ذروة زخة الشهب | الأسديات
-DESCRIPTION:لحظة الرصد 03:00 بتوقيت سراة عبيدة. س
- ترى من أي مكان وغير محجوبة، والنصف الثان
- ي من الليل كله بلا قمر. الذروة والمشع منق
- ولان من المنظمة الدولية للشهب، والمحسوب
-  ارتفاع المشع وموضع القمر. طقس وفلك سراة 
- عبيدة https://ibraahimm.github.io/zij-sarat-abidah
-LOCATION:سراة عبيدة، عسير
-END:VEVENT
-BEGIN:VEVENT
-UID:venuspeak-2026-11-25@zij-sarat-abidah
-DTSTAMP:20261204T112917Z
-DTSTART:20261125T025500Z
-SUMMARY:ذروة لمعان | الزهرة في أوج بريقها
-DESCRIPTION:عند الشفق المدني 05:55 بتوقيت سراة ع
- بيدة. سترى من أي مكان وغير محجوبة، وهي أو
- ضح جرم بعد القمر. قمة اللمعان الفجري لهذ
- ا الموسم، والارتفاع عند الشفق المدني وا
- لشمس على عمق ست درجات. طقس وفلك سراة عبيد
- ة https://ibraahimm.github.io/zij-sarat-abidah
-LOCATION:سراة عبيدة، عسير
-END:VEVENT
-BEGIN:VEVENT
 UID:geminids-2026-12-14@zij-sarat-abidah
-DTSTAMP:20261204T112917Z
+DTSTAMP:20261223T173102Z
 DTSTART:20261213T220000Z
 SUMMARY:ذروة زخة الشهب | التوأميات
 DESCRIPTION:لحظة الرصد 01:00 بتوقيت سراة عبيدة. س
@@ -73,7 +20,7 @@ LOCATION:سراة عبيدة، عسير
 END:VEVENT
 BEGIN:VEVENT
 UID:fullmoon-2026-12-24@zij-sarat-abidah
-DTSTAMP:20261204T112917Z
+DTSTAMP:20261223T173102Z
 DTSTART:20261224T012800Z
 SUMMARY:أقرب بدر | بدر رجب
 DESCRIPTION:تمام البدر 04:28 بتوقيت سراة عبيدة. س
@@ -86,7 +33,7 @@ LOCATION:سراة عبيدة، عسير
 END:VEVENT
 BEGIN:VEVENT
 UID:shaula-2027-01-02@zij-sarat-abidah
-DTSTAMP:20261204T112917Z
+DTSTAMP:20261223T173102Z
 DTSTART:20270102T030200Z
 SUMMARY:أول ظهور ممكن | الشولة
 DESCRIPTION:لحظة الرصد 06:02 بتوقيت سراة عبيدة. م
@@ -100,7 +47,7 @@ LOCATION:سراة عبيدة، عسير
 END:VEVENT
 BEGIN:VEVENT
 UID:venusge-2027-01-04@zij-sarat-abidah
-DTSTAMP:20261204T112917Z
+DTSTAMP:20261223T173102Z
 DTSTART:20270104T031600Z
 SUMMARY:أقصى استطالة غربية | الزهرة
 DESCRIPTION:عند الشفق المدني 06:16 بتوقيت سراة ع
