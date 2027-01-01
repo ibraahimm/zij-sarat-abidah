@@ -20,6 +20,8 @@ import json
 import os
 import sys
 import tempfile
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -116,6 +118,32 @@ def fetch(url=None, timeout=30):
         return json.load(r)
 
 
+# عطلٌ عابر: مهلةٌ أو انقطاعٌ أو ازدحامٌ عند المصدر. وكان وحده يُسقط الدورة
+# كاملة — وأكثرُ ما سقط من سبتمبر إلى ديسمبر ٢٠٢٦ مهلاتٌ كهذه.
+RETRY_WAIT = (10, 30)                      # محاولتان بعد الأولى، بالثواني
+
+
+def transient(e):
+    """أيُعاد النداء؟ **الردّ المرفوض (4xx) لا يُعاد** إلا 429."""
+    if isinstance(e, urllib.error.HTTPError):
+        return e.code == 429 or e.code >= 500
+    return isinstance(e, OSError)          # ومنه URLError والمهلة
+
+
+def fetch_retry(get=fetch, waits=RETRY_WAIT, sleep=time.sleep):
+    """نداءٌ يُعاد على العطل العابر وحده. وفشلُ التحقق ليس منه: بنيةٌ تغيّرت
+    لا يُصلحها تكرار، فتبقى توقف الدورة من أول مرة."""
+    for w in waits:
+        try:
+            return get()
+        except Exception as e:
+            if not transient(e):
+                raise
+            print(f'⚠ عطلٌ عابر — {e} — إعادةٌ بعد {w} ثانية', file=sys.stderr)
+            sleep(w)
+    return get()
+
+
 def validate(d):
     """يعيد قائمة المشكلات. وفراغُها شرطُ الكتابة."""
     bad = []
@@ -207,7 +235,7 @@ def payload(d, generated_at=None):
 
 def write(path, data=None, generated_at=None):
     """يكتب الملف **ذرّياً** بعد التحقق. ويرفع عند الفشل بلا مساس بالقائم."""
-    d = data if data is not None else fetch()
+    d = data if data is not None else fetch_retry()
     bad = validate(d)
     if bad:
         raise ValueError('فشل التحقق:\n  - ' + '\n  - '.join(bad))

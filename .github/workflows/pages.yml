@@ -28,10 +28,17 @@ on:
   push:
     branches: [main]          # النشر المعتاد — `publish.sh` يدفع فيُبنى
   schedule:
-    # فاصل ربع ساعة، لكن **بعيداً عن رأس الساعة**: الدقائق ٠ و١٥ و٣٠ و٤٥
-    # أزحمُ ما يكون على مُجدوِل Actions، فتتأخر الدورة هناك أكثر.
-    - cron: '7,22,37,52 * * * *'
-  workflow_dispatch:          # تشغيل يدوي عند الحاجة
+    # **احتياطٌ يعيد السلسلة إن انقطعت، لا مصدرُ الإيقاع** (١ يناير ٢٠٢٧).
+    # مُجدوِل Actions يؤخّر الدورات ويُسقطها: طُلبت كل ربع ساعة، فكان وسيطُ
+    # الفاصل الأسبوعي بين أربع ساعات وثلاث عشرة من سبتمبر إلى ديسمبر ٢٠٢٦.
+    # فالإيقاع الآن من `weather-tick.yml` — انظر `next` أدناه.
+    - cron: '37 * * * *'
+  workflow_dispatch:          # تشغيل يدوي، أو نداءُ السلسلة بـ`refresh=true`
+    inputs:
+      refresh:
+        description: 'weather refresh only - publish nothing if the fetch fails'
+        type: boolean
+        default: false
 
 # لا نشرتان متزامنتان تتسابقان على الموقع؛ والجارية تُكمل ما بدأت.
 concurrency:
@@ -42,6 +49,11 @@ permissions:
   contents: read
   pages: write
   id-token: write
+
+# دورةُ تحديثٍ (مجدولة أو من السلسلة) أم نشرُ صفحات؟ والفرق عند فشل الجلب:
+# الأولى لا تنشر شيئاً، والثانية تُنشَر دائماً.
+env:
+  REFRESH: ${{ github.event_name == 'schedule' || inputs.refresh == true }}
 
 jobs:
   deploy:
@@ -77,19 +89,33 @@ jobs:
       # فلا نستبدل سليمةً بأقدم منها. أمّا الدفع اليدوي فيُنشَر دائماً،
       # لأن غرضه صفحاتُ الموقع لا الطقس.
       - uses: actions/configure-pages@v5
-        if: steps.wx.outcome == 'success' || github.event_name != 'schedule'
+        if: steps.wx.outcome == 'success' || env.REFRESH != 'true'
 
       - uses: actions/upload-pages-artifact@v4
-        if: steps.wx.outcome == 'success' || github.event_name != 'schedule'
+        if: steps.wx.outcome == 'success' || env.REFRESH != 'true'
         with:
           path: .
 
       - id: deployment
         uses: actions/deploy-pages@v4
-        if: steps.wx.outcome == 'success' || github.event_name != 'schedule'
+        if: steps.wx.outcome == 'success' || env.REFRESH != 'true'
 
       - name: إيقاف الدورة عند فشل الجلب المجدول
-        if: steps.wx.outcome != 'success' && github.event_name == 'schedule'
+        if: steps.wx.outcome != 'success' && env.REFRESH == 'true'
         run: |
           echo "::warning::فشل الجلب المركزي — لم يُنشر شيء، والنسخة الحيّة باقية"
           exit 1
+
+  # الحلقة التالية — **بعد كل دورة، نجحت أو فشلت**، فلا تقطعها دورةٌ فاشلة.
+  # والصلاحية محصورةٌ في هذه المهمة وحدها، ولا تُعطى لمهمة النشر.
+  next:
+    needs: deploy
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: جدولة الدورة التالية
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run weather-tick.yml -R "$GITHUB_REPOSITORY" --ref main

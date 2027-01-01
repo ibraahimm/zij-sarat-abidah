@@ -1,0 +1,55 @@
+# مؤقّت الطقس — ينتظر ربع ساعة ثم ينادي دورة التحديث.
+#
+# ينسخه `publish.sh` إلى مستودع النشر في `.github/workflows/weather-tick.yml`.
+#
+# ╔════════════════════════════════════════════════════════════════════╗
+# ║ لماذا سلسلةٌ بدل `cron`؟                                            ║
+# ║ لأن مُجدوِل Actions يؤخّر ويُسقط بنصّ وثائقه. والانتظار هنا بمؤقّت    ║
+# ║ البيئة (`wait_timer`): **لا خادمَ يعمل أثناءه**.                     ║
+# ╚════════════════════════════════════════════════════════════════════╝
+#
+#   pages.yml  ──(next)──▶  weather-tick.yml  ──(١٥ دقيقة)──▶  pages.yml
+#
+# **ومؤقّتٌ واحد لا أكثر:** كل دورة جديدة تُلغي المؤقّت المعلّق وتبدأ غيره،
+# فلا تتكاثر السلاسل، ولا يزيد النداء على المصدر عن ٩٦ في اليوم تقريباً.
+# وظهورُ دوراتٍ «ملغاة» هنا بعد نشرٍ أو دورةٍ احتياطية هو السلوك المقصود.
+#
+# ⚠ يلزمه إنشاء البيئة بمؤقّتها مرة واحدة:
+#     gh api -X PUT repos/ibraahimm/zij-sarat-abidah/environments/weather-tick \
+#       -F wait_timer=15
+#   **وبدونها ينشئها GitHub بلا مؤقّت، فتدور السلسلة بلا توقّف** — فيقيس
+#   الحارسُ أدناه ما انتظرته فعلاً، ويقطعها إن كان دون عشر دقائق.
+
+name: مؤقّت الطقس
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: weather-tick
+  cancel-in-progress: true
+
+permissions:
+  actions: write
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    # `deployment: false`: المؤقّت يسري كاملاً، ولا يُسجَّل «نشرٌ» وهميّ كل دورة
+    environment:
+      name: weather-tick
+      deployment: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: حارس الدوران — انتظر فعلاً؟
+        run: |
+          born=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .run_started_at)
+          waited=$(( $(date +%s) - $(date -d "$born" +%s) ))
+          echo "waited ${waited}s"
+          if [ "$waited" -lt 600 ]; then
+            echo "::error::wait timer missing on environment weather-tick - chain stopped"
+            exit 1
+          fi
+      - name: نداء دورة التحديث
+        run: gh workflow run pages.yml -R "$GITHUB_REPOSITORY" --ref main -f refresh=true
