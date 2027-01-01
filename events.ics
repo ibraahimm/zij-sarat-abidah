@@ -7,7 +7,7 @@ X-WR-CALNAME:طقس وفلك سراة عبيدة
 X-WR-TIMEZONE:Asia/Riyadh
 BEGIN:VEVENT
 UID:geminids-2026-12-14@zij-sarat-abidah
-DTSTAMP:20270101T110821Z
+DTSTAMP:20270101T121025Z
 DTSTART:20261213T220000Z
 SUMMARY:ذروة زخة الشهب | التوأميات
 DESCRIPTION:لحظة الرصد 01:00 بتوقيت سراة عبيدة. س
@@ -20,7 +20,7 @@ LOCATION:سراة عبيدة، عسير
 END:VEVENT
 BEGIN:VEVENT
 UID:fullmoon-2026-12-24@zij-sarat-abidah
-DTSTAMP:20270101T110821Z
+DTSTAMP:20270101T121025Z
 DTSTART:20261224T012800Z
 SUMMARY:أقرب بدر | بدر رجب
 DESCRIPTION:تمام البدر 04:28 بتوقيت سراة عبيدة. س
@@ -33,7 +33,7 @@ LOCATION:سراة عبيدة، عسير
 END:VEVENT
 BEGIN:VEVENT
 UID:shaula-2027-01-02@zij-sarat-abidah
-DTSTAMP:20270101T110821Z
+DTSTAMP:20270101T121025Z
 DTSTART:20270102T030200Z
 SUMMARY:أول ظهور ممكن | الشولة
 DESCRIPTION:لحظة الرصد 06:02 بتوقيت سراة عبيدة. م
@@ -47,7 +47,7 @@ LOCATION:سراة عبيدة، عسير
 END:VEVENT
 BEGIN:VEVENT
 UID:venusge-2027-01-04@zij-sarat-abidah
-DTSTAMP:20270101T110821Z
+DTSTAMP:20270101T121025Z
 DTSTART:20270104T031600Z
 SUMMARY:أقصى استطالة غربية | الزهرة
 DESCRIPTION:عند الشفق المدني 06:16 بتوقيت سراة ع
@@ -60,7 +60,7 @@ LOCATION:سراة عبيدة، عسير
 END:VEVENT
 BEGIN:VEVENT
 UID:moonjupiter_shaban-2027-01-24@zij-sarat-abidah
-DTSTAMP:20270101T110821Z
+DTSTAMP:20270101T121025Z
 DTSTART:20270123T220000Z
 SUMMARY:اقتران قمري | القمر والمشتري
 DESCRIPTION:لحظة الرصد 01:00 بتوقيت سراة عبيدة. س
@@ -73,7 +73,7 @@ LOCATION:سراة عبيدة، عسير
 END:VEVENT
 BEGIN:VEVENT
 UID:moonantares-2027-02-01@zij-sarat-abidah
-DTSTAMP:20270101T110821Z
+DTSTAMP:20270101T121025Z
 DTSTART:20270201T020000Z
 SUMMARY:تقارب فجري | القمر وقلب العقرب
 DESCRIPTION:لحظة الرصد 05:00 بتوقيت سراة عبيدة. س
